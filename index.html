@@ -1,34 +1,626 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Home | Luthando Ndlaku</title>
-<meta name="description" content="E-portfolio of Luthando Ndlaku, ICT student in Cape Town specialising in web design and development.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css"><link rel="icon" href="favicon.svg" type="image/svg+xml"></head><body>
-<header><div class="wrap"><nav aria-label="Main"><a class="brand" href="index.html">Luthando Ndlaku</a><button id="menu" class="ghost" aria-expanded="false" aria-controls="links">Menu</button><ul id="links">
-<li><a href="index.html" aria-current="page">Home</a></li>
-<li><a href="profile.html">Profile</a></li>
-<li><a href="projects.html">Projects</a></li>
-<li><a href="evidence.html">Evidence</a></li>
-<li><a href="reflections.html">Reflections</a></li>
-<li><a href="agile.html">Agile</a></li>
-<li><a href="contact.html">Contact</a></li>
-<li><button id="theme" class="ghost" aria-pressed="false">Theme</button></li></ul></nav></div></header><main><div class="wrap">
-<section class="hero"><div>
-<h1 class="grad">Luthando Ndlaku</h1>
-<p class="role">I build <strong id="role" data-roles="responsive websites|user-friendly interfaces|data-driven ideas">responsive websites</strong></p>
-<p class="lede">Final-year ICT student building responsive, user-centred websites. I’m looking for a Work Integrated Learning or internship placement where I can apply my skills, grow in data analytics and learn from real projects.</p>
-<div class="actions"><a class="btn" href="projects.html">See my projects</a><a class="btn ghost" href="contact.html">Get in touch</a></div>
-</div>
-<ul class="facts"><li>Diploma in ICT, CPUT (2024–2026)</li><li>Multimedia Applications, Web, UX/UI</li><li>Cape Town, South Africa</li><li><a href="mailto:231144113@mycput.ac.za">231144113@mycput.ac.za</a></li><li><a href="tel:+27656422911">065 642 2911</a></li></ul></section>
-<div class="wave" role="presentation"></div>
-<div class="stats"><div class="stat"><b data-count="3">3</b>Projects built</div><div class="stat"><b data-count="2">2</b>Awards won</div><div class="stat"><b data-count="10">10</b>Sprints planned</div><div class="stat"><b data-count="5">5</b>Sprints completed</div></div>
-<h2>Explore this portfolio</h2>
-<div class="tiles">
-<a class="tile" href="profile.html"><strong>Profile</strong>Objective, skills and education</a>
-<a class="tile" href="projects.html"><strong>Projects</strong>Live sites and case studies</a>
-<a class="tile" href="evidence.html"><strong>Evidence</strong>Projects, awards and mock interview</a>
-<a class="tile" href="reflections.html"><strong>Reflections</strong>What I learned and how I grew</a>
-<a class="tile" href="agile.html"><strong>Agile</strong>Team charter, backlog and logbook</a>
-<a class="tile" href="contact.html"><strong>Contact</strong>Send me a message</a><a class="tile" href="contact.html"><strong>Contact</strong>Send me a message</a></div>
-</div></main><footer><div class="wrap">© 2026 Luthando Ndlaku · Cape Town, South Africa · <a href="https://github.com/LuthandoNdlaku">GitHub</a> · <a href="https://www.linkedin.com/in/luthando-ndlaku">LinkedIn</a></div></footer><script src="script.js" defer></script></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Luthando Ndlaku | Web Design &amp; Development Portfolio</title>
+  <meta name="description" content="E-portfolio of Luthando Ndlaku, ICT student in Cape Town specialising in web design and development.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <style>
+    section[id] {
+      scroll-margin-top: 5rem;
+    }
+
+    .page-band {
+      padding: 3.5rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .page-band:last-of-type {
+      border-bottom: 0;
+    }
+
+    .profile-head {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+      margin-bottom: 1.75rem;
+      flex-wrap: wrap;
+    }
+
+    .profile-pic {
+      width: 160px;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 4px solid var(--protea);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+      background: var(--card);
+    }
+
+    .video-wide {
+      position: relative;
+      width: 100%;
+      max-width: 800px;
+      margin: 1.5rem 0;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      background: #000;
+    }
+
+    .video-wide iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      z-index: 9999;
+      overflow-y: auto;
+      padding: 40px 20px;
+    }
+
+    .modal-overlay.open {
+      display: block;
+    }
+
+    .modal-content {
+      max-width: 800px;
+      margin: 0 auto;
+      background: var(--card);
+      color: var(--ink);
+      border-radius: 16px;
+      padding: 30px;
+      position: relative;
+      animation: slideUp 0.25s ease-out;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(18px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 14px;
+      right: 18px;
+      font-size: 2rem;
+      line-height: 1;
+      background: transparent;
+      border: 0;
+      color: var(--ink);
+      padding: 0.2rem 0.5rem;
+    }
+
+    .close-modal:hover {
+      background: transparent;
+      color: var(--protea);
+    }
+
+    .se-gallery {
+      display: grid;
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .se-gallery img {
+      width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+      object-fit: contain;
+      background: var(--mist);
+    }
+
+    @media (min-width: 768px) {
+      .se-gallery {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .profile-head {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .profile-pic {
+        width: 140px;
+        height: 140px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <nav aria-label="Main">
+        <a class="brand" href="#home">Luthando Ndlaku</a>
+        <button id="menu" class="ghost" type="button" aria-expanded="false" aria-controls="links">Menu</button>
+        <ul id="links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#profile">Profile</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#evidence">Evidence</a></li>
+          <li><a href="#reflections">Reflections</a></li>
+          <li><a href="#agile">Agile</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><button id="theme" class="ghost" type="button" aria-pressed="false">Theme</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main style="padding:0">
+    <!-- HOME / HERO -->
+    <section id="home" class="page-band">
+      <div class="wrap">
+        <div class="hero">
+          <div>
+            <h1 class="grad">Luthando Ndlaku</h1>
+            <p class="role">I build <strong id="role" data-roles="responsive websites|user-friendly interfaces|data-driven ideas">responsive websites</strong></p>
+            <p class="lede">Final-year ICT student building responsive, user-centred websites. I’m looking for a Work Integrated Learning or internship placement where I can apply my skills, grow in data analytics and learn from real projects.</p>
+            <div class="actions">
+              <a class="btn" href="#projects">See my projects</a>
+              <a class="btn ghost" href="#contact">Get in touch</a>
+            </div>
+          </div>
+          <ul class="facts">
+            <li>Diploma in ICT, CPUT (2024–2026)</li>
+            <li>Multimedia Applications, Web, UX/UI</li>
+            <li>Cape Town, South Africa</li>
+            <li><a href="mailto:231144113@mycput.ac.za">231144113@mycput.ac.za</a></li>
+            <li><a href="tel:+27656422911">065 642 2911</a></li>
+          </ul>
+        </div>
+
+        <div class="wave" role="presentation"></div>
+
+        <div class="stats">
+          <div class="stat"><b data-count="3">3</b>Projects built</div>
+          <div class="stat"><b data-count="2">2</b>Awards won</div>
+          <div class="stat"><b data-count="10">10</b>Sprints planned</div>
+          <div class="stat"><b data-count="5">5</b>Sprints completed</div>
+        </div>
+
+        <h2>Explore this portfolio</h2>
+        <div class="tiles">
+          <a class="tile" href="#profile"><strong>Profile</strong>Objective, skills and education</a>
+          <a class="tile" href="#projects"><strong>Projects</strong>Live sites and case studies</a>
+          <a class="tile" href="#evidence"><strong>Evidence</strong>Projects, awards and mock interview</a>
+          <a class="tile" href="#reflections"><strong>Reflections</strong>What I learned and how I grew</a>
+          <a class="tile" href="#agile"><strong>Agile</strong>Team charter, backlog and logbook</a>
+          <a class="tile" href="#contact"><strong>Contact</strong>Send me a message</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROFILE -->
+    <section id="profile" class="page-band">
+      <div class="wrap">
+        <div class="profile-head">
+          <img src="https://imgur.com/ebbNkFJ.jpg" alt="Luthando Ndlaku" class="profile-pic" fetchpriority="high">
+          <div>
+            <h2>Profile</h2>
+            <p class="prose" style="margin:0">Final-year ICT student in Cape Town, building responsive, user-centred websites and looking for a WIL or internship placement.</p>
+          </div>
+        </div>
+
+        <div class="cols">
+          <section class="panel">
+            <h3>Objective</h3>
+            <p>Final-year ICT student specialising in Multimedia Applications, Web Design/Development and UX/UI. I’m skilled in HTML, CSS and JavaScript, with a strong focus on responsive design and user-centred solutions, and I’m very interested in data analytics.</p>
+            <p>I’m seeking a Work Integrated Learning (WIL) or internship opportunity to apply my technical skills, contribute to innovative projects and gain real-world industry experience.</p>
+          </section>
+
+          <section class="panel">
+            <h3>Education</h3>
+            <h4>Cape Peninsula University of Technology</h4>
+            <p>District Six, Western Cape<br>Diploma in Information &amp; Communication Technology (2024–2026)</p>
+            <h4>Mount Currie Senior Secondary School</h4>
+            <p>Kokstad, KwaZulu-Natal<br>NQF Level 4 / Matric (2018–2022)</p>
+          </section>
+        </div>
+
+        <section class="panel award">
+          <h3>Awards</h3>
+          <ul>
+            <li><strong>Faculty Dean’s Special Award</strong> for teamwork</li>
+            <li><strong>Afrihack Connect Hackathon (2025):</strong> “School Dashboard” Award</li>
+          </ul>
+        </section>
+
+        <div class="cols">
+          <section class="panel">
+            <h3>Technical skills</h3>
+            <p><strong>Languages:</strong> Python, HTML, CSS, JavaScript, MySQL</p>
+            <p><strong>Frameworks &amp; Libraries:</strong> Node.js, React (basic), Vue.js</p>
+            <p><strong>Tools &amp; Software:</strong> GitHub, Figma, Adobe Illustrator &amp; InDesign, Canva</p>
+          </section>
+
+          <section class="panel">
+            <h3>Soft skills &amp; References</h3>
+            <p><strong>Soft skills:</strong> Problem-Solving, Adaptability, Communication, Time Management, Attention to Detail</p>
+            <p><strong>Mrs. M.C Tau</strong> (High School Teacher, English): 072 585 9013</p>
+            <p><strong>Ms. M. Hamman</strong> (Lecturer): <a href="mailto:hammanm@cput.ac.za">hammanm@cput.ac.za</a> · 082 708 0627</p>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="page-band">
+      <div class="wrap">
+        <h2>Projects</h2>
+        <p class="prose">Websites I designed and built. Open a live site to try it yourself.</p>
+
+        <div class="pgrid">
+          <article class="pcard">
+            <div class="cover c1">CapeRide Shuttle</div>
+            <div class="pbody">
+              <h3>Cape Ride Shuttle Service</h3>
+              <p>A booking-focused website for a Cape Town shuttle operator. Routes and fares are easy to read on a phone, and the enquiry form collects everything needed in one pass.</p>
+              <ul class="chips"><li>React</li><li>Tailwind CSS</li><li>Figma</li></ul>
+              <div class="actions">
+                <a class="btn" href="https://caperideshuttle1.freehosting.dev/" target="_blank" rel="noopener">Visit live site</a>
+                <a class="btn ghost" href="https://luthando-creative-room.base44.app/case-studies/caperide" target="_blank" rel="noopener">Case study</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="pcard">
+            <div class="cover c2">Creative Room</div>
+            <div class="pbody">
+              <h3>Luthando Creative Room</h3>
+              <p>My freelance web design practice site for small businesses in Cape Town. It covers services, selected work and case studies, and is built to be accessible, fast and clear.</p>
+              <ul class="chips"><li>Web design</li><li>Responsive</li><li>Accessibility</li></ul>
+              <div class="actions">
+                <a class="btn" href="https://luthando-creative-room.base44.app/" target="_blank" rel="noopener">Visit live site</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="pcard">
+            <div class="cover c3">StudentEats</div>
+            <div class="pbody">
+              <h3>StudentEats (concept)</h3>
+              <p>A marketplace concept where students sell home-cooked meals to other students near campus, designed around trust, price clarity and pickup. I also run it as my team’s Agile project.</p>
+              <ul class="chips"><li>Figma</li><li>React</li><li>Tailwind CSS</li></ul>
+              <div class="actions">
+                <a class="btn" href="#agile">See the Agile work</a>
+                <a class="btn ghost" href="https://luthando-creative-room.base44.app/case-studies/studenteats" target="_blank" rel="noopener">Case study</a>
+                <button class="btn ghost" type="button" id="openSeModal">Images of project</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <p class="note" style="margin-top:1.25rem">My two school projects, the Online Education System and The Cape Safety Website, are in the <a href="#evidence">Evidence</a> section below.</p>
+      </div>
+    </section>
+
+    <!-- EVIDENCE -->
+    <section id="evidence" class="page-band">
+      <div class="wrap">
+        <h2>Evidence</h2>
+        <p class="prose">An artefact is work that shows learning. Each item below is something I built or achieved, with what it shows about my skills.</p>
+
+        <h3>Technical projects</h3>
+        <div class="filters" role="group" aria-label="Filter projects by technology">
+          <button class="ghost" type="button" data-f="all" aria-pressed="true">All</button>
+          <button class="ghost" type="button" data-f="React" aria-pressed="false">React</button>
+          <button class="ghost" type="button" data-f="Vue.js" aria-pressed="false">Vue.js</button>
+          <button class="ghost" type="button" data-f="JavaScript" aria-pressed="false">JavaScript</button>
+        </div>
+
+        <div class="cols">
+          <article class="panel" data-tags="React Vue.js HTML CSS JavaScript">
+            <h3>Online Education System</h3>
+            <p><small>September 2025</small></p>
+            <p>An online platform where students, parents and teachers track academic progress.</p>
+            <ul>
+              <li>Multi-user dashboard for students, parents and teachers</li>
+              <li>Performance tracking across subjects and activities</li>
+              <li>Centralised student data display</li>
+            </ul>
+            <ul class="chips"><li>React</li><li>Vue.js</li><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+          </article>
+
+          <article class="panel" data-tags="HTML CSS JavaScript">
+            <h3>The Cape Safety Website</h3>
+            <p><small>September 2025</small></p>
+            <p>A web platform on crime awareness and safety in Cape Town.</p>
+            <ul>
+              <li>Crime awareness information</li>
+              <li>Emergency contact details</li>
+              <li>Guidance on what to do during incidents</li>
+              <li>Support resources for victims</li>
+            </ul>
+            <ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+          </article>
+        </div>
+
+        <h3>Awards</h3>
+        <div class="panel award">
+          <ul>
+            <li><strong>Faculty Dean’s Special Award</strong> for teamwork</li>
+            <li><strong>Afrihack Connect Hackathon (2025):</strong> “School Dashboard” Award</li>
+          </ul>
+        </div>
+
+        <h3>Mock video interview</h3>
+        <div class="video-wide">
+          <iframe
+            src="https://www.youtube.com/embed/iJlWR8e70GU?rel=0&amp;modestbranding=1"
+            title="Mock Video Interview"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+            loading="eager">
+          </iframe>
+        </div>
+
+        <h3>Online CV</h3>
+        <p class="prose">My CV is written in Markdown in my <a href="https://github.com/LuthandoNdlaku" target="_blank" rel="noopener">GitHub README</a>. Read how I made it in the <a href="#reflections">Reflections</a> section below.</p>
+      </div>
+    </section>
+
+    <!-- REFLECTIONS -->
+    <section id="reflections" class="page-band">
+      <div class="wrap">
+        <h2>Reflections</h2>
+        <div class="prose">
+          <section class="panel">
+            <h3>Creating my CV in Markdown (STAR)</h3>
+            <p><strong>Situation:</strong> I wanted a clean, professional way to present my skills and experience online.</p>
+            <p><strong>Task:</strong> Structure and format my CV in Markdown so it reads well and looks good on GitHub.</p>
+            <p><strong>Action:</strong> I learned Markdown syntax, organised the sections clearly, and used headings, lists and links to highlight key information.</p>
+            <p><strong>Result:</strong> A well-structured, accessible CV that shows my work effectively, and stronger documentation and formatting skills.</p>
+          </section>
+
+          <section class="panel">
+            <h3>Mock video interview</h3>
+            <p>I practised presenting myself in a recorded setting. I focused on speaking clearly, keeping good posture and organising my thoughts before answering. I felt nervous at first and grew more confident as I went on. I learned how much preparation and clear communication matter, and this will help me in future interviews and presentations.</p>
+          </section>
+
+          <section class="panel">
+            <h3>GitHub Pages</h3>
+            <p>GitHub Pages let me turn a repository into a live website and show my work more professionally. I organised my content, applied basic styling and checked that everything displayed correctly online. The setup was challenging at first, but I improved by experimenting and following the documentation. I now know how to publish projects on the web and feel more confident sharing my work publicly.</p>
+          </section>
+
+          <section class="panel">
+            <h3>Tying it together</h3>
+            <p>A good e-portfolio compiles evidence I chose myself, explains why each piece matters, and shows learning through reflection. Each section of this site follows that approach: the evidence shows what I can do, and these reflections show how I got there.</p>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- AGILE -->
+    <section id="agile" class="page-band">
+      <div class="wrap">
+        <h2>Agile</h2>
+        <p class="prose">StudentEats is my team’s Agile project. Everything here is part of how we plan, build and review it.</p>
+
+        <div class="tabs" role="tablist" aria-label="Agile sections">
+          <button class="ghost" type="button" role="tab" data-t="charter" aria-selected="false">Team charter</button>
+          <button class="ghost" type="button" role="tab" data-t="stories" aria-selected="false">User stories</button>
+          <button class="ghost" type="button" role="tab" data-t="trello" aria-selected="false">Trello board</button>
+          <button class="ghost" type="button" role="tab" data-t="backlog" aria-selected="false">Backlog</button>
+          <button class="ghost" type="button" role="tab" data-t="progress" aria-selected="false">Progress log</button>
+          <button class="ghost" type="button" role="tab" data-t="sprint-tab" aria-selected="false">Sprint board</button>
+          <button class="ghost" type="button" role="tab" data-t="logbook" aria-selected="false">Logbook</button>
+        </div>
+
+        <section class="tp" id="charter">
+          <h3>1. Agile team charter</h3>
+          <p class="prose">A charter is a living team agreement. Review it with the actual team and update it as requirements change.</p>
+          <div class="tw">
+            <table>
+              <thead>
+                <tr><th scope="col">Charter area</th><th scope="col">Agreement</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Purpose</td><td>Help CPUT-area student sellers present meals and help student buyers discover convenient food options.</td></tr>
+                <tr><td>Users</td><td>Student food sellers and student buyers near CPUT residences and campus.</td></tr>
+                <tr><td>Values</td><td>Respect, transparency, inclusion, collaboration, and honest progress reporting.</td></tr>
+                <tr><td>Working agreements</td><td>Hold short check-ins; update the task board; ask for help early; review work before marking Done.</td></tr>
+                <tr><td>Definition of Done</td><td>Acceptance criteria met; layout reviewed at target screen sizes; no known blocking errors; evidence recorded.</td></tr>
+                <tr><td>Current boundary</td><td>Focus on frontend layout unless backend, payments, accounts, or live ordering are explicitly included.</td></tr>
+                <tr><td>Risks</td><td>Unclear seller rules, trust/food-safety concerns, incomplete content, and scope growth.</td></tr>
+                <tr><td>Roles (confirm)</td><td>Product/requirements lead: [name]; facilitator: [name]; designers/developers: [names].</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="tp" id="stories">
+          <h3>2. User stories and tasks</h3>
+          <p class="prose">Stories describe a user goal; tasks describe the work required. Priorities are suggestions and should be confirmed.</p>
+          <h4>StudentEats</h4>
+          <div class="tw">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">ID</th>
+                  <th scope="col">Priority</th>
+                  <th scope="col">User story</th>
+                  <th scope="col">Acceptance criteria</th>
+                  <th scope="col">Tasks</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>SE-01</td><td><span class="pill must">Must</span></td><td>As a buyer, I want to view meals so I can discover food options near campus.</td><td>Meal cards show the available approved details and do not break when information is missing.</td><td>Create meal card; add sample data; style cards; test long names and missing images.</td></tr>
+                <tr><td>SE-02</td><td><span class="pill must">Must</span></td><td>As a seller, I want my food offer presented clearly so buyers understand what I sell.</td><td>Meal/seller information is consistently displayed.</td><td>Define fields; create card layout; add empty state; test layout.</td></tr>
+                <tr><td>SE-03</td><td><span class="pill should">Should</span></td><td>As a buyer, I want to filter meals so I can find options faster.</td><td>If filtering is in scope, selecting a filter updates results and can be cleared.</td><td>Confirm requirements; build controls; implement sample-data filtering; test reset.</td></tr>
+                <tr><td>SE-04</td><td><span class="pill must">Must</span></td><td>As a user, I want clear navigation so I can move between main sections.</td><td>Navigation links work and labels are understandable.</td><td>Build navigation; connect links/routes; test keyboard and mobile navigation.</td></tr>
+                <tr><td>SE-05</td><td><span class="pill should">Should</span></td><td>As a mobile user, I want the site to fit my screen so I can browse on campus.</td><td>Key content is not clipped at common mobile widths.</td><td>Add breakpoints; test narrow screens; fix overflow; record screenshots.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="tp" id="trello">
+          <h3>3. Trello board</h3>
+          <p class="prose">Our Student Eats board has three lists: Product Backlog, In Progress and Completed. Each card is one sprint, with a checklist counting its tasks.</p>
+          <img class="trello" src="images/trello-board.jpg" width="1092" height="685" alt="Student Eats Trello board with Product Backlog, In Progress and Completed lists of sprints" loading="lazy">
+          <h4 style="margin-top:1.5rem">Sprint checklist progress</h4>
+          <div class="sprint rv" style="--p:100%"><span>Sprint 6: Marketplace Development<small>9/9</small></span><div class="bar"><i></i></div></div>
+          <div class="sprint rv" style="--p:88%"><span>Sprint 7: Cart &amp; Order Placement<small>7/8</small></span><div class="bar"><i></i></div></div>
+          <div class="sprint rv" style="--p:100%"><span>Sprint 8: Seller Dashboard<small>8/8</small></span><div class="bar"><i></i></div></div>
+          <div class="sprint rv" style="--p:25%"><span>Sprint 9: Testing &amp; Refinement<small>2/8</small></span><div class="bar"><i></i></div></div>
+          <div class="sprint rv" style="--p:50%"><span>Sprint 10: Documentation &amp; Final Presentation<small>5/10</small></span><div class="bar"><i></i></div></div>
+        </section>
+
+        <section class="tp" id="backlog">
+          <h3>4. Product and sprint backlog</h3>
+          <p class="prose">The product backlog is a prioritised list of all the work a product needs. The sprint backlog is the plan for the current sprint.</p>
+          <h4>StudentEats</h4>
+          <div class="tw">
+            <table>
+              <thead>
+                <tr><th scope="col">Priority</th><th scope="col">Backlog item</th><th scope="col">Suggested sprint</th><th scope="col">Status</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><span class="pill must">Must</span></td><td>Complete core frontend layout</td><td>Sprint 1</td><td>Known focus 28–31 July 2026; final status to confirm</td></tr>
+                <tr><td><span class="pill must">Must</span></td><td>Create meal/seller cards using sample data</td><td>Sprint 1</td><td>Not confirmed</td></tr>
+                <tr><td><span class="pill must">Must</span></td><td>Build and test main navigation</td><td>Sprint 1</td><td>Not confirmed</td></tr>
+                <tr><td><span class="pill should">Should</span></td><td>Make layout responsive</td><td>Sprint 1–2</td><td>Not confirmed</td></tr>
+                <tr><td><span class="pill should">Should</span></td><td>Add browse/filter interactions if required</td><td>Sprint 2</td><td>Proposed</td></tr>
+                <tr><td><span class="pill could">Could</span></td><td>Backend, accounts, ordering, payments</td><td>Future only if approved</td><td>Not assumed in frontend phase</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="tp" id="progress">
+          <h3>5. Agile logbook: known progress period</h3>
+          <h4>StudentEats</h4>
+          <div class="tw">
+            <table>
+              <thead>
+                <tr><th scope="col">Date</th><th scope="col">Focus</th><th scope="col">Recorded activity</th><th scope="col">Evidence / next step</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Tue 28 Jul 2026</td><td>Frontend layout</td><td>The stated focus was continuing the frontend website layout.</td><td>Specific completed components not recorded; add actual evidence.</td></tr>
+                <tr><td>Wed 29 Jul 2026</td><td>Frontend layout</td><td>Work during this period was described as completing the layout.</td><td>Add actual components completed and evidence.</td></tr>
+                <tr><td>Thu 30 Jul 2026</td><td>Frontend layout</td><td>Continue working towards completion of the frontend layout.</td><td>Record issues and any review performed.</td></tr>
+                <tr><td>Fri 31 Jul 2026</td><td>Layout review</td><td>The period was described as finishing the frontend layout.</td><td>Confirm whether completed; add screenshots/commit/review.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="tp" id="sprint-tab">
+          <h3>Sprint board</h3>
+          <p class="prose">Add tasks and move them across the board. It saves in your browser.</p>
+          <form id="addtask" class="addrow">
+            <label for="task" style="position:absolute;left:-9999px">New task</label>
+            <input id="task" name="task" placeholder="New task, for example: build the meal cards" maxlength="120">
+            <button type="submit">Add task</button>
+          </form>
+          <div id="board" class="board"></div>
+        </section>
+
+        <section class="tp" id="logbook">
+          <h3>My logbook</h3>
+          <p class="prose">Record your own daily stand-ups, sprint plans and retrospectives. Entries save in your browser.</p>
+          <form id="log" class="panel">
+            <div class="cols">
+              <div><label for="date">Date</label><input type="date" id="date" name="date" required></div>
+              <div><label for="type">Type</label><select id="type" name="type"><option>Stand-up</option><option>Sprint plan</option><option>Retrospective</option></select></div>
+            </div>
+            <label for="note">Notes</label>
+            <textarea id="note" name="note" placeholder="What did you do, what is next, what is blocking you?" required></textarea>
+            <div class="actions">
+              <button type="submit">Save entry</button>
+              <button type="button" id="export" class="ghost">Download as text</button>
+            </div>
+          </form>
+          <div id="entries"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="page-band">
+      <div class="wrap">
+        <h2>Contact</h2>
+        <p class="prose">I’m open to WIL and internship opportunities. Send me a message or reach me directly.</p>
+        <div class="cols">
+          <form id="contact" class="panel" novalidate>
+            <label for="name">Name</label><input id="name" name="name" autocomplete="name" required>
+            <label for="email">Your email</label><input id="email" name="email" type="email" autocomplete="email" required>
+            <label for="message">Message</label><textarea id="message" name="message" required></textarea>
+            <p id="err" class="err" role="alert"></p>
+            <button type="submit">Send message</button>
+          </form>
+
+          <section class="panel">
+            <h3>Direct</h3>
+            <p>231144113@mycput.ac.za<br>065 642 2911<br>Cape Town, South Africa</p>
+            <div class="actions">
+              <button type="button" id="copy" class="ghost">Copy email</button>
+              <a class="btn ghost" href="https://www.linkedin.com/in/luthando-ndlaku" target="_blank" rel="noopener">LinkedIn</a>
+              <a class="btn ghost" href="https://github.com/LuthandoNdlaku" target="_blank" rel="noopener">GitHub</a>
+            </div>
+            <p id="status" class="status" role="status"></p>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">© 2026 Luthando Ndlaku · Cape Town, South Africa · <a href="https://github.com/LuthandoNdlaku">GitHub</a> · <a href="https://www.linkedin.com/in/luthando-ndlaku">LinkedIn</a></div>
+  </footer>
+
+  <!-- STUDENTEATS IMAGE MODAL -->
+  <div id="seModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="seModalTitle">
+    <div class="modal-content">
+      <button class="close-modal" type="button" id="closeSeModal" aria-label="Close images">&times;</button>
+      <h3 id="seModalTitle" style="margin-bottom:5px;">StudentEats Screenshots</h3>
+      <p style="opacity:0.75;margin-bottom:20px;">Key screens from the application flow.</p>
+      <div class="se-gallery">
+        <img src="https://imgur.com/aMQK2jH.png" alt="StudentEats Home Page">
+        <img src="https://imgur.com/zQFFl9J.png" alt="StudentEats Shopping Cart">
+        <img src="https://imgur.com/Cj86i0q.png" alt="StudentEats Checkout Page">
+        <img src="https://imgur.com/lFtAeho.png" alt="StudentEats Create Account">
+        <img src="https://imgur.com/aNpkQ8w.png" alt="StudentEats Order Confirmed">
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js" defer></script>
+  <script>
+    (() => {
+      const modal = document.getElementById("seModal");
+      const openBtn = document.getElementById("openSeModal");
+      const closeBtn = document.getElementById("closeSeModal");
+      if (!modal || !openBtn || !closeBtn) return;
+
+      const openModal = () => modal.classList.add("open");
+      const closeModal = () => modal.classList.remove("open");
+
+      openBtn.addEventListener("click", openModal);
+      closeBtn.addEventListener("click", closeModal);
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeModal();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && modal.classList.contains("open")) closeModal();
+      });
+    })();
+  </script>
+</body>
+</html>
