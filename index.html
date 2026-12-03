@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Luthando Ndlaku | Web Design &amp; Development Portfolio</title>
-  <meta name="description" content="E-portfolio of Luthando Ndlaku, ICT student in Cape Town specialising in web design and development.">
+  <title>Luthando Ndlaku | Web Design, Development &amp; ICT Portfolio</title>
+  <meta name="description" content="E-portfolio of Luthando Ndlaku, final-year ICT student at CPUT in Cape Town specialising in web design, front-end development, UX/UI, Agile delivery, and data analytics.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
@@ -40,6 +40,30 @@
       border: 4px solid var(--protea);
       box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
       background: var(--card);
+    }
+
+    .star-grid {
+      display: grid;
+      gap: 1.25rem;
+      margin-top: 1.25rem;
+    }
+
+    .star-card h3 {
+      margin-bottom: 0.75rem;
+      color: var(--sea);
+    }
+
+    .star-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 0.65rem;
+    }
+
+    .star-list li {
+      padding-left: 0.85rem;
+      border-left: 3px solid var(--protea);
     }
 
     .video-wide {
@@ -153,8 +177,8 @@
           <li><a href="#profile">Profile</a></li>
           <li><a href="#projects">Projects</a></li>
           <li><a href="#evidence">Evidence</a></li>
-          <li><a href="#reflections">Reflections</a></li>
           <li><a href="#agile">Agile</a></li>
+          <li><a href="#reflections">Reflections</a></li>
           <li><a href="#contact">Contact</a></li>
           <li><button id="theme" class="ghost" type="button" aria-pressed="false">Theme</button></li>
         </ul>
@@ -163,7 +187,7 @@
   </header>
 
   <main style="padding:0">
-    <!-- HOME / HERO -->
+    <!-- 1. HOME / HERO -->
     <section id="home" class="page-band">
       <div class="wrap">
         <div class="hero">
@@ -196,17 +220,17 @@
 
         <h2>Explore this portfolio</h2>
         <div class="tiles">
-          <a class="tile" href="#profile"><strong>Profile</strong>Objective, skills and education</a>
-          <a class="tile" href="#projects"><strong>Projects</strong>Live sites and case studies</a>
-          <a class="tile" href="#evidence"><strong>Evidence</strong>Projects, awards and mock interview</a>
-          <a class="tile" href="#reflections"><strong>Reflections</strong>What I learned and how I grew</a>
-          <a class="tile" href="#agile"><strong>Agile</strong>Team charter, backlog and logbook</a>
-          <a class="tile" href="#contact"><strong>Contact</strong>Send me a message</a>
+          <a class="tile" href="#profile"><strong>1. Profile</strong>Objective, skills, education and awards</a>
+          <a class="tile" href="#projects"><strong>2. Projects</strong>Live sites, case studies and gallery</a>
+          <a class="tile" href="#evidence"><strong>3. Evidence</strong>Artefacts, technical builds and mock interview</a>
+          <a class="tile" href="#agile"><strong>4. Agile</strong>StudentEats charter, backlog, board and logbook</a>
+          <a class="tile" href="#reflections"><strong>5. Reflections</strong>STAR reflections and learning growth</a>
+          <a class="tile" href="#contact"><strong>6. Contact</strong>Direct details and message form</a>
         </div>
       </div>
     </section>
 
-    <!-- PROFILE -->
+    <!-- 2. PROFILE -->
     <section id="profile" class="page-band">
       <div class="wrap">
         <div class="profile-head">
@@ -259,7 +283,7 @@
       </div>
     </section>
 
-    <!-- PROJECTS -->
+    <!-- 3. PROJECTS -->
     <section id="projects" class="page-band">
       <div class="wrap">
         <h2>Projects</h2>
@@ -310,7 +334,7 @@
       </div>
     </section>
 
-    <!-- EVIDENCE -->
+    <!-- 4. EVIDENCE -->
     <section id="evidence" class="page-band">
       <div class="wrap">
         <h2>Evidence</h2>
@@ -375,38 +399,7 @@
       </div>
     </section>
 
-    <!-- REFLECTIONS -->
-    <section id="reflections" class="page-band">
-      <div class="wrap">
-        <h2>Reflections</h2>
-        <div class="prose">
-          <section class="panel">
-            <h3>Creating my CV in Markdown (STAR)</h3>
-            <p><strong>Situation:</strong> I wanted a clean, professional way to present my skills and experience online.</p>
-            <p><strong>Task:</strong> Structure and format my CV in Markdown so it reads well and looks good on GitHub.</p>
-            <p><strong>Action:</strong> I learned Markdown syntax, organised the sections clearly, and used headings, lists and links to highlight key information.</p>
-            <p><strong>Result:</strong> A well-structured, accessible CV that shows my work effectively, and stronger documentation and formatting skills.</p>
-          </section>
-
-          <section class="panel">
-            <h3>Mock video interview</h3>
-            <p>I practised presenting myself in a recorded setting. I focused on speaking clearly, keeping good posture and organising my thoughts before answering. I felt nervous at first and grew more confident as I went on. I learned how much preparation and clear communication matter, and this will help me in future interviews and presentations.</p>
-          </section>
-
-          <section class="panel">
-            <h3>GitHub Pages</h3>
-            <p>GitHub Pages let me turn a repository into a live website and show my work more professionally. I organised my content, applied basic styling and checked that everything displayed correctly online. The setup was challenging at first, but I improved by experimenting and following the documentation. I now know how to publish projects on the web and feel more confident sharing my work publicly.</p>
-          </section>
-
-          <section class="panel">
-            <h3>Tying it together</h3>
-            <p>A good e-portfolio compiles evidence I chose myself, explains why each piece matters, and shows learning through reflection. Each section of this site follows that approach: the evidence shows what I can do, and these reflections show how I got there.</p>
-          </section>
-        </div>
-      </div>
-    </section>
-
-    <!-- AGILE -->
+    <!-- 5. AGILE -->
     <section id="agile" class="page-band">
       <div class="wrap">
         <h2>Agile</h2>
@@ -552,7 +545,77 @@
       </div>
     </section>
 
-    <!-- CONTACT -->
+    <!-- 6. REFLECTIONS (STAR METHOD) -->
+    <section id="reflections" class="page-band">
+      <div class="wrap">
+        <h2>Reflections (STAR Method)</h2>
+        <p class="prose">Every artefact and milestone in my e-portfolio reflects practical problem-solving, collaboration, and growth. Below is a detailed breakdown of my learning journey using the <strong>Situation, Task, Action, Result (STAR)</strong> method.</p>
+
+        <div class="star-grid">
+          <article class="panel star-card">
+            <h3>1. Creating My CV in Markdown on GitHub</h3>
+            <ul class="star-list">
+              <li><strong>Situation:</strong> As a final-year ICT student applying for Work Integrated Learning (WIL) and internship roles, I needed a clean, version-controlled, and easily scannable online CV alongside my portfolio rather than relying solely on static document attachments.</li>
+              <li><strong>Task:</strong> Structure and format my CV in Markdown inside my GitHub README so that technical recruiters, lecturers, and collaborators could read my skills, education, awards, projects, and contact details effortlessly on desktop and mobile.</li>
+              <li><strong>Action:</strong> I learned and applied GitHub-flavoured Markdown syntax, organized information into logical headings and bullet lists, added direct links to my GitHub and LinkedIn profiles, and refined section hierarchy so key qualifications stood out at a glance.</li>
+              <li><strong>Result:</strong> I published a clear, accessible Markdown CV that lives directly in my GitHub workflow, making updates fast and strengthening my technical documentation, information hierarchy, and developer communication skills.</li>
+            </ul>
+          </article>
+
+          <article class="panel star-card">
+            <h3>2. Mock Video Interview &amp; Professional Presentation</h3>
+            <ul class="star-list">
+              <li><strong>Situation:</strong> Technical interviews and internship screenings often require explaining projects, design choices, and career goals clearly on camera under time pressure.</li>
+              <li><strong>Task:</strong> Deliver a structured, composed mock video interview that communicates my strengths in web design, front-end development, UX/UI, and interest in data analytics without rushing or losing focus.</li>
+              <li><strong>Action:</strong> I prepared talking points around real project evidence, practised speaking at a steady pace with clear articulation and posture, recorded practice runs to spot filler words or pacing issues, and refined how I frame challenges and outcomes.</li>
+              <li><strong>Result:</strong> My initial camera nervousness decreased noticeably as I completed the recording, giving me greater confidence in presenting my work concisely and preparing stronger responses for real WIL and graduate interviews.</li>
+            </ul>
+          </article>
+
+          <article class="panel star-card">
+            <h3>3. Publishing &amp; Iterating with GitHub Pages</h3>
+            <ul class="star-list">
+              <li><strong>Situation:</strong> Building layouts and scripts locally in a code editor only proves half the workflow until the site is live, reachable via a real URL, and working reliably across browsers and screen sizes.</li>
+              <li><strong>Task:</strong> Deploy and maintain my portfolio on GitHub Pages with clean relative asset paths, responsive styling, light/dark theme support, and interactive client-side features.</li>
+              <li><strong>Action:</strong> I organized my repository files, tested deployments, troubleshot path and layout differences after pushing updates, and consolidated multi-page navigation into a unified single-page landing layout with smooth section scrolling and working interactive controls.</li>
+              <li><strong>Result:</strong> I gained practical confidence in static site deployment, branch/file management, and debugging live web builds, ensuring anyone visiting my link sees a cohesive, fast-loading portfolio.</li>
+            </ul>
+          </article>
+
+          <article class="panel star-card">
+            <h3>4. Agile Teamwork &amp; Delivery on StudentEats</h3>
+            <ul class="star-list">
+              <li><strong>Situation:</strong> Developing the StudentEats concept—a campus food marketplace connecting CPUT student sellers and student buyers—involved multiple user flows, varying priorities, and team coordination across sprints.</li>
+              <li><strong>Task:</strong> Align the team around shared goals, define clear user stories and acceptance criteria (SE-01 to SE-05), track sprint progress on Trello, and keep scope focused on core frontend value without getting derailed by unapproved backend complexity.</li>
+              <li><strong>Action:</strong> We established an Agile team charter covering purpose, values, working agreements, Definition of Done, and risks; broke features into prioritized Must/Should/Could backlog items; tracked checklist completion across sprints; and maintained daily progress notes and sprint board tasks.</li>
+              <li><strong>Result:</strong> The team gained clearer visibility into what was completed versus still in progress or testing, built stronger habits around scope boundaries and peer review, and documented concrete Agile evidence for assessment and teamwork.</li>
+            </ul>
+          </article>
+
+          <article class="panel star-card">
+            <h3>5. Technical Builds, Hackathons &amp; User-Centred Design</h3>
+            <ul class="star-list">
+              <li><strong>Situation:</strong> Across projects like the Online Education System, The Cape Safety Website, CapeRide Shuttle, and Creative Room, I needed to solve real user problems—from tracking academic progress and accessing safety resources to booking shuttles on mobile devices.</li>
+              <li><strong>Task:</strong> Translate user needs into clean, responsive interfaces using HTML, CSS, JavaScript, React, Vue.js, Tailwind CSS, and Figma while collaborating effectively under hackathon and academic deadlines.</li>
+              <li><strong>Action:</strong> I structured multi-user views and clear information layouts, prioritized mobile readability and accessible navigation, iterated on visual components and user flows, and worked closely with teammates during build sprints.</li>
+              <li><strong>Result:</strong> These projects and collaborative efforts contributed to earning the <strong>Faculty Dean’s Special Award</strong> for teamwork and the <strong>“School Dashboard” Award</strong> at the <strong>Afrihack Connect Hackathon (2025)</strong>, while deepening my interest in using data and clear UX to solve everyday problems.</li>
+            </ul>
+          </article>
+
+          <article class="panel star-card">
+            <h3>6. Tying Everything Together Into One Portfolio</h3>
+            <ul class="star-list">
+              <li><strong>Situation:</strong> Having profile details, project case studies, evidence artefacts, Agile logs, and reflections scattered across separate pages or files made it harder for visitors to get the full picture in one visit.</li>
+              <li><strong>Task:</strong> Bring all my work into a single, well-ordered landing page where visitors can scan my background, explore projects and evidence, inspect Agile workflows, read STAR reflections, and reach out easily.</li>
+              <li><strong>Action:</strong> I sequenced the sections in a natural story arc—Home hero and quick stats, Profile and skills, Projects and screenshots, Evidence and mock interview, Agile charter/board/logbook, STAR Reflections, and Contact—while fixing duplicate IDs and keeping navigation seamless.</li>
+              <li><strong>Result:</strong> The portfolio now works as one cohesive showcase of what I have built, how I collaborate and learn, and the value I can bring to a WIL or internship team.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CONTACT -->
     <section id="contact" class="page-band">
       <div class="wrap">
         <h2>Contact</h2>
