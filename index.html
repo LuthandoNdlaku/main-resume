@@ -24,6 +24,28 @@
       border-bottom: 0;
     }
 
+    .agile-stack {
+      display: grid;
+      gap: 2.25rem;
+      margin-top: 1.5rem;
+    }
+
+    .agile-block {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-left: 6px solid var(--sea);
+      border-radius: 0.25rem;
+      padding: 1.5rem;
+    }
+
+    .agile-block > h3 {
+      margin-top: 0;
+    }
+
+    .agile-block .tw {
+      margin-bottom: 0;
+    }
+
     .profile-head {
       display: flex;
       align-items: center;
@@ -399,149 +421,148 @@
       </div>
     </section>
 
-    <!-- 5. AGILE -->
+    <!-- 5. AGILE (FULL SINGLE-PAGE LAYOUT WITHOUT BUTTON TABS) -->
     <section id="agile" class="page-band">
       <div class="wrap">
         <h2>Agile</h2>
-        <p class="prose">StudentEats is my team’s Agile project. Everything here is part of how we plan, build and review it.</p>
+        <p class="prose">StudentEats is my team’s Agile project. Everything here is laid out in order below: team charter, user stories, Trello board, backlog, progress log, sprint board, and logbook.</p>
 
-        <div class="tabs" role="tablist" aria-label="Agile sections">
-          <button class="ghost" type="button" role="tab" data-t="charter" aria-selected="false">Team charter</button>
-          <button class="ghost" type="button" role="tab" data-t="stories" aria-selected="false">User stories</button>
-          <button class="ghost" type="button" role="tab" data-t="trello" aria-selected="false">Trello board</button>
-          <button class="ghost" type="button" role="tab" data-t="backlog" aria-selected="false">Backlog</button>
-          <button class="ghost" type="button" role="tab" data-t="progress" aria-selected="false">Progress log</button>
-          <button class="ghost" type="button" role="tab" data-t="sprint-tab" aria-selected="false">Sprint board</button>
-          <button class="ghost" type="button" role="tab" data-t="logbook" aria-selected="false">Logbook</button>
+        <div class="agile-stack">
+          <!-- 1. Team charter -->
+          <div class="agile-block" id="charter">
+            <h3>Team charter</h3>
+            <p class="prose">A charter is a living team agreement. Review it with the actual team and update it as requirements change.</p>
+            <div class="tw">
+              <table>
+                <thead>
+                  <tr><th scope="col">Charter area</th><th scope="col">Agreement</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Purpose</td><td>Help CPUT-area student sellers present meals and help student buyers discover convenient food options.</td></tr>
+                  <tr><td>Users</td><td>Student food sellers and student buyers near CPUT residences and campus.</td></tr>
+                  <tr><td>Values</td><td>Respect, transparency, inclusion, collaboration, and honest progress reporting.</td></tr>
+                  <tr><td>Working agreements</td><td>Hold short check-ins; update the task board; ask for help early; review work before marking Done.</td></tr>
+                  <tr><td>Definition of Done</td><td>Acceptance criteria met; layout reviewed at target screen sizes; no known blocking errors; evidence recorded.</td></tr>
+                  <tr><td>Current boundary</td><td>Focus on frontend layout unless backend, payments, accounts, or live ordering are explicitly included.</td></tr>
+                  <tr><td>Risks</td><td>Unclear seller rules, trust/food-safety concerns, incomplete content, and scope growth.</td></tr>
+                  <tr><td>Roles (confirm)</td><td>Product/requirements lead: [name]; facilitator: [name]; designers/developers: [names].</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- 2. User stories -->
+          <div class="agile-block" id="stories">
+            <h3>User stories</h3>
+            <p class="prose">Stories describe a user goal; tasks describe the work required. Priorities are suggestions and should be confirmed.</p>
+            <h4>StudentEats</h4>
+            <div class="tw">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">ID</th>
+                    <th scope="col">Priority</th>
+                    <th scope="col">User story</th>
+                    <th scope="col">Acceptance criteria</th>
+                    <th scope="col">Tasks</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>SE-01</td><td><span class="pill must">Must</span></td><td>As a buyer, I want to view meals so I can discover food options near campus.</td><td>Meal cards show the available approved details and do not break when information is missing.</td><td>Create meal card; add sample data; style cards; test long names and missing images.</td></tr>
+                  <tr><td>SE-02</td><td><span class="pill must">Must</span></td><td>As a seller, I want my food offer presented clearly so buyers understand what I sell.</td><td>Meal/seller information is consistently displayed.</td><td>Define fields; create card layout; add empty state; test layout.</td></tr>
+                  <tr><td>SE-03</td><td><span class="pill should">Should</span></td><td>As a buyer, I want to filter meals so I can find options faster.</td><td>If filtering is in scope, selecting a filter updates results and can be cleared.</td><td>Confirm requirements; build controls; implement sample-data filtering; test reset.</td></tr>
+                  <tr><td>SE-04</td><td><span class="pill must">Must</span></td><td>As a user, I want clear navigation so I can move between main sections.</td><td>Navigation links work and labels are understandable.</td><td>Build navigation; connect links/routes; test keyboard and mobile navigation.</td></tr>
+                  <tr><td>SE-05</td><td><span class="pill should">Should</span></td><td>As a mobile user, I want the site to fit my screen so I can browse on campus.</td><td>Key content is not clipped at common mobile widths.</td><td>Add breakpoints; test narrow screens; fix overflow; record screenshots.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- 3. Trello board -->
+          <div class="agile-block" id="trello">
+            <h3>Trello board</h3>
+            <p class="prose">Our Student Eats board has three lists: Product Backlog, In Progress and Completed. Each card is one sprint, with a checklist counting its tasks.</p>
+            <img class="trello" src="images/trello-board.jpg" width="1092" height="685" alt="Student Eats Trello board with Product Backlog, In Progress and Completed lists of sprints" loading="lazy">
+            <h4 style="margin-top:1.5rem">Sprint checklist progress</h4>
+            <div class="sprint rv" style="--p:100%"><span>Sprint 6: Marketplace Development<small>9/9</small></span><div class="bar"><i></i></div></div>
+            <div class="sprint rv" style="--p:88%"><span>Sprint 7: Cart &amp; Order Placement<small>7/8</small></span><div class="bar"><i></i></div></div>
+            <div class="sprint rv" style="--p:100%"><span>Sprint 8: Seller Dashboard<small>8/8</small></span><div class="bar"><i></i></div></div>
+            <div class="sprint rv" style="--p:25%"><span>Sprint 9: Testing &amp; Refinement<small>2/8</small></span><div class="bar"><i></i></div></div>
+            <div class="sprint rv" style="--p:50%"><span>Sprint 10: Documentation &amp; Final Presentation<small>5/10</small></span><div class="bar"><i></i></div></div>
+          </div>
+
+          <!-- 4. Backlog -->
+          <div class="agile-block" id="backlog">
+            <h3>Backlog</h3>
+            <p class="prose">The product backlog is a prioritised list of all the work a product needs. The sprint backlog is the plan for the current sprint.</p>
+            <h4>StudentEats</h4>
+            <div class="tw">
+              <table>
+                <thead>
+                  <tr><th scope="col">Priority</th><th scope="col">Backlog item</th><th scope="col">Suggested sprint</th><th scope="col">Status</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><span class="pill must">Must</span></td><td>Complete core frontend layout</td><td>Sprint 1</td><td>Known focus 28–31 July 2026; final status to confirm</td></tr>
+                  <tr><td><span class="pill must">Must</span></td><td>Create meal/seller cards using sample data</td><td>Sprint 1</td><td>Not confirmed</td></tr>
+                  <tr><td><span class="pill must">Must</span></td><td>Build and test main navigation</td><td>Sprint 1</td><td>Not confirmed</td></tr>
+                  <tr><td><span class="pill should">Should</span></td><td>Make layout responsive</td><td>Sprint 1–2</td><td>Not confirmed</td></tr>
+                  <tr><td><span class="pill should">Should</span></td><td>Add browse/filter interactions if required</td><td>Sprint 2</td><td>Proposed</td></tr>
+                  <tr><td><span class="pill could">Could</span></td><td>Backend, accounts, ordering, payments</td><td>Future only if approved</td><td>Not assumed in frontend phase</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- 5. Progress log -->
+          <div class="agile-block" id="progress">
+            <h3>Progress log</h3>
+            <h4>StudentEats</h4>
+            <div class="tw">
+              <table>
+                <thead>
+                  <tr><th scope="col">Date</th><th scope="col">Focus</th><th scope="col">Recorded activity</th><th scope="col">Evidence / next step</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Tue 28 Jul 2026</td><td>Frontend layout</td><td>The stated focus was continuing the frontend website layout.</td><td>Specific completed components not recorded; add actual evidence.</td></tr>
+                  <tr><td>Wed 29 Jul 2026</td><td>Frontend layout</td><td>Work during this period was described as completing the layout.</td><td>Add actual components completed and evidence.</td></tr>
+                  <tr><td>Thu 30 Jul 2026</td><td>Frontend layout</td><td>Continue working towards completion of the frontend layout.</td><td>Record issues and any review performed.</td></tr>
+                  <tr><td>Fri 31 Jul 2026</td><td>Layout review</td><td>The period was described as finishing the frontend layout.</td><td>Confirm whether completed; add screenshots/commit/review.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- 6. Sprint board -->
+          <div class="agile-block" id="sprint-board">
+            <h3>Sprint board</h3>
+            <p class="prose">Add tasks and move them across the board. It saves in your browser.</p>
+            <form id="addtask" class="addrow">
+              <label for="task" style="position:absolute;left:-9999px">New task</label>
+              <input id="task" name="task" placeholder="New task, for example: build the meal cards" maxlength="120">
+              <button type="submit">Add task</button>
+            </form>
+            <div id="board" class="board"></div>
+          </div>
+
+          <!-- 7. Logbook -->
+          <div class="agile-block" id="logbook">
+            <h3>Logbook</h3>
+            <p class="prose">Record your own daily stand-ups, sprint plans and retrospectives. Entries save in your browser.</p>
+            <form id="log" class="panel">
+              <div class="cols">
+                <div><label for="date">Date</label><input type="date" id="date" name="date" required></div>
+                <div><label for="type">Type</label><select id="type" name="type"><option>Stand-up</option><option>Sprint plan</option><option>Retrospective</option></select></div>
+              </div>
+              <label for="note">Notes</label>
+              <textarea id="note" name="note" placeholder="What did you do, what is next, what is blocking you?" required></textarea>
+              <div class="actions">
+                <button type="submit">Save entry</button>
+                <button type="button" id="export" class="ghost">Download as text</button>
+              </div>
+            </form>
+            <div id="entries"></div>
+          </div>
         </div>
-
-        <section class="tp" id="charter">
-          <h3>1. Agile team charter</h3>
-          <p class="prose">A charter is a living team agreement. Review it with the actual team and update it as requirements change.</p>
-          <div class="tw">
-            <table>
-              <thead>
-                <tr><th scope="col">Charter area</th><th scope="col">Agreement</th></tr>
-              </thead>
-              <tbody>
-                <tr><td>Purpose</td><td>Help CPUT-area student sellers present meals and help student buyers discover convenient food options.</td></tr>
-                <tr><td>Users</td><td>Student food sellers and student buyers near CPUT residences and campus.</td></tr>
-                <tr><td>Values</td><td>Respect, transparency, inclusion, collaboration, and honest progress reporting.</td></tr>
-                <tr><td>Working agreements</td><td>Hold short check-ins; update the task board; ask for help early; review work before marking Done.</td></tr>
-                <tr><td>Definition of Done</td><td>Acceptance criteria met; layout reviewed at target screen sizes; no known blocking errors; evidence recorded.</td></tr>
-                <tr><td>Current boundary</td><td>Focus on frontend layout unless backend, payments, accounts, or live ordering are explicitly included.</td></tr>
-                <tr><td>Risks</td><td>Unclear seller rules, trust/food-safety concerns, incomplete content, and scope growth.</td></tr>
-                <tr><td>Roles (confirm)</td><td>Product/requirements lead: [name]; facilitator: [name]; designers/developers: [names].</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        <section class="tp" id="stories">
-          <h3>2. User stories and tasks</h3>
-          <p class="prose">Stories describe a user goal; tasks describe the work required. Priorities are suggestions and should be confirmed.</p>
-          <h4>StudentEats</h4>
-          <div class="tw">
-            <table>
-              <thead>
-                <tr>
-                  <th scope="col">ID</th>
-                  <th scope="col">Priority</th>
-                  <th scope="col">User story</th>
-                  <th scope="col">Acceptance criteria</th>
-                  <th scope="col">Tasks</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr><td>SE-01</td><td><span class="pill must">Must</span></td><td>As a buyer, I want to view meals so I can discover food options near campus.</td><td>Meal cards show the available approved details and do not break when information is missing.</td><td>Create meal card; add sample data; style cards; test long names and missing images.</td></tr>
-                <tr><td>SE-02</td><td><span class="pill must">Must</span></td><td>As a seller, I want my food offer presented clearly so buyers understand what I sell.</td><td>Meal/seller information is consistently displayed.</td><td>Define fields; create card layout; add empty state; test layout.</td></tr>
-                <tr><td>SE-03</td><td><span class="pill should">Should</span></td><td>As a buyer, I want to filter meals so I can find options faster.</td><td>If filtering is in scope, selecting a filter updates results and can be cleared.</td><td>Confirm requirements; build controls; implement sample-data filtering; test reset.</td></tr>
-                <tr><td>SE-04</td><td><span class="pill must">Must</span></td><td>As a user, I want clear navigation so I can move between main sections.</td><td>Navigation links work and labels are understandable.</td><td>Build navigation; connect links/routes; test keyboard and mobile navigation.</td></tr>
-                <tr><td>SE-05</td><td><span class="pill should">Should</span></td><td>As a mobile user, I want the site to fit my screen so I can browse on campus.</td><td>Key content is not clipped at common mobile widths.</td><td>Add breakpoints; test narrow screens; fix overflow; record screenshots.</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        <section class="tp" id="trello">
-          <h3>3. Trello board</h3>
-          <p class="prose">Our Student Eats board has three lists: Product Backlog, In Progress and Completed. Each card is one sprint, with a checklist counting its tasks.</p>
-          <img class="trello" src="images/trello-board.jpg" width="1092" height="685" alt="Student Eats Trello board with Product Backlog, In Progress and Completed lists of sprints" loading="lazy">
-          <h4 style="margin-top:1.5rem">Sprint checklist progress</h4>
-          <div class="sprint rv" style="--p:100%"><span>Sprint 6: Marketplace Development<small>9/9</small></span><div class="bar"><i></i></div></div>
-          <div class="sprint rv" style="--p:88%"><span>Sprint 7: Cart &amp; Order Placement<small>7/8</small></span><div class="bar"><i></i></div></div>
-          <div class="sprint rv" style="--p:100%"><span>Sprint 8: Seller Dashboard<small>8/8</small></span><div class="bar"><i></i></div></div>
-          <div class="sprint rv" style="--p:25%"><span>Sprint 9: Testing &amp; Refinement<small>2/8</small></span><div class="bar"><i></i></div></div>
-          <div class="sprint rv" style="--p:50%"><span>Sprint 10: Documentation &amp; Final Presentation<small>5/10</small></span><div class="bar"><i></i></div></div>
-        </section>
-
-        <section class="tp" id="backlog">
-          <h3>4. Product and sprint backlog</h3>
-          <p class="prose">The product backlog is a prioritised list of all the work a product needs. The sprint backlog is the plan for the current sprint.</p>
-          <h4>StudentEats</h4>
-          <div class="tw">
-            <table>
-              <thead>
-                <tr><th scope="col">Priority</th><th scope="col">Backlog item</th><th scope="col">Suggested sprint</th><th scope="col">Status</th></tr>
-              </thead>
-              <tbody>
-                <tr><td><span class="pill must">Must</span></td><td>Complete core frontend layout</td><td>Sprint 1</td><td>Known focus 28–31 July 2026; final status to confirm</td></tr>
-                <tr><td><span class="pill must">Must</span></td><td>Create meal/seller cards using sample data</td><td>Sprint 1</td><td>Not confirmed</td></tr>
-                <tr><td><span class="pill must">Must</span></td><td>Build and test main navigation</td><td>Sprint 1</td><td>Not confirmed</td></tr>
-                <tr><td><span class="pill should">Should</span></td><td>Make layout responsive</td><td>Sprint 1–2</td><td>Not confirmed</td></tr>
-                <tr><td><span class="pill should">Should</span></td><td>Add browse/filter interactions if required</td><td>Sprint 2</td><td>Proposed</td></tr>
-                <tr><td><span class="pill could">Could</span></td><td>Backend, accounts, ordering, payments</td><td>Future only if approved</td><td>Not assumed in frontend phase</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        <section class="tp" id="progress">
-          <h3>5. Agile logbook: known progress period</h3>
-          <h4>StudentEats</h4>
-          <div class="tw">
-            <table>
-              <thead>
-                <tr><th scope="col">Date</th><th scope="col">Focus</th><th scope="col">Recorded activity</th><th scope="col">Evidence / next step</th></tr>
-              </thead>
-              <tbody>
-                <tr><td>Tue 28 Jul 2026</td><td>Frontend layout</td><td>The stated focus was continuing the frontend website layout.</td><td>Specific completed components not recorded; add actual evidence.</td></tr>
-                <tr><td>Wed 29 Jul 2026</td><td>Frontend layout</td><td>Work during this period was described as completing the layout.</td><td>Add actual components completed and evidence.</td></tr>
-                <tr><td>Thu 30 Jul 2026</td><td>Frontend layout</td><td>Continue working towards completion of the frontend layout.</td><td>Record issues and any review performed.</td></tr>
-                <tr><td>Fri 31 Jul 2026</td><td>Layout review</td><td>The period was described as finishing the frontend layout.</td><td>Confirm whether completed; add screenshots/commit/review.</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        <section class="tp" id="sprint-tab">
-          <h3>Sprint board</h3>
-          <p class="prose">Add tasks and move them across the board. It saves in your browser.</p>
-          <form id="addtask" class="addrow">
-            <label for="task" style="position:absolute;left:-9999px">New task</label>
-            <input id="task" name="task" placeholder="New task, for example: build the meal cards" maxlength="120">
-            <button type="submit">Add task</button>
-          </form>
-          <div id="board" class="board"></div>
-        </section>
-
-        <section class="tp" id="logbook">
-          <h3>My logbook</h3>
-          <p class="prose">Record your own daily stand-ups, sprint plans and retrospectives. Entries save in your browser.</p>
-          <form id="log" class="panel">
-            <div class="cols">
-              <div><label for="date">Date</label><input type="date" id="date" name="date" required></div>
-              <div><label for="type">Type</label><select id="type" name="type"><option>Stand-up</option><option>Sprint plan</option><option>Retrospective</option></select></div>
-            </div>
-            <label for="note">Notes</label>
-            <textarea id="note" name="note" placeholder="What did you do, what is next, what is blocking you?" required></textarea>
-            <div class="actions">
-              <button type="submit">Save entry</button>
-              <button type="button" id="export" class="ghost">Download as text</button>
-            </div>
-          </form>
-          <div id="entries"></div>
-        </section>
       </div>
     </section>
 
